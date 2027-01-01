@@ -1,0 +1,26 @@
+name: Build Silksong Mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build DLL
+        run: dotnet build -c Release --source https://nuget.bepinex.dev/v3/index.json --source https://api.nuget.org/v3/index.json
+
+      - name: Upload DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: PermanentPlasmium-DLL
+          path: bin/Release/net472/PermanentPlasmium.dll
